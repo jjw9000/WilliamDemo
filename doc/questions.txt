@@ -1,0 +1,3 @@
+1. Two customer occupy same spot? So we need add lock or check when update the status
+2. Do we need redis to cache the spot? If yes, we need update the database and redis at the same time when it's occupied
+3. Support multilple garage?
