@@ -27,8 +27,8 @@ Content-Type: application/json
 {
   "floor": 1,
   "bay": "A",
-  "spotNumber": "1",
-  "spotType": "Standard"
+  "spotNumber": "3",
+  "spotType": 1
 }
 
 ### Update spot status
@@ -36,7 +36,7 @@ PUT {{ParkingGarage.Api_HostAddress}}/api/spots/1/status
 Content-Type: application/json
 
 {
-  "status": "Occupied"
+  "status": 1
 }
 
 ### Check in a car
