@@ -1,6 +1,56 @@
 @ParkingGarage.Api_HostAddress = http://localhost:5014
 
-GET {{ParkingGarage.Api_HostAddress}}/weatherforecast/
+### Get all floors
+GET {{ParkingGarage.Api_HostAddress}}/api/floors
 Accept: application/json
 
-###
+### Get bays by floor
+GET {{ParkingGarage.Api_HostAddress}}/api/floors/1/bays
+Accept: application/json
+
+### Get all parking spots
+GET {{ParkingGarage.Api_HostAddress}}/api/spots
+Accept: application/json
+
+### Get available spots only
+GET {{ParkingGarage.Api_HostAddress}}/api/spots?available=true
+Accept: application/json
+
+### Get single spot
+GET {{ParkingGarage.Api_HostAddress}}/api/spots/1
+Accept: application/json
+
+### Create a new parking spot
+POST {{ParkingGarage.Api_HostAddress}}/api/spots
+Content-Type: application/json
+
+{
+  "floor": 1,
+  "bay": "A",
+  "spotNumber": "1",
+  "spotType": "Standard"
+}
+
+### Update spot status
+PUT {{ParkingGarage.Api_HostAddress}}/api/spots/1/status
+Content-Type: application/json
+
+{
+  "status": "Occupied"
+}
+
+### Check in a car
+POST {{ParkingGarage.Api_HostAddress}}/api/cars/checkin
+Content-Type: application/json
+
+{
+  "licensePlate": "ABC-123"
+}
+
+### Check out a car
+POST {{ParkingGarage.Api_HostAddress}}/api/cars/checkout/ABC-123
+Accept: application/json
+
+### Get car by license plate
+GET {{ParkingGarage.Api_HostAddress}}/api/cars/ABC-123
+Accept: application/json
